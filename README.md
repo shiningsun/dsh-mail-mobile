@@ -34,3 +34,7 @@ hides the Draft button.
 - Attachments sent from the phone: about 1.4 MB in total (requests are capped at 2 MiB).
 - Saving a received attachment to the phone: up to 8 MB.
 - Not yet tested on a real device.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

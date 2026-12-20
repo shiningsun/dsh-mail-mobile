@@ -1,40 +1,30 @@
 # dsh-mail-mobile
 
-A phone UI for the [dsh-mail](https://github.com/mysterycode-liwen/dsh-email) plugin, as a
-[DSH mobile extension](https://github.com/WNLUO/dsh-mobile-extensions) for dsh-android.
+Mail for [DSH-Android](https://github.com/jackwener/DSH-Android) that runs entirely on the phone.
+IMAP/SMTP are done in Node inside the app's own engine (no Python, no PC, no dsh-mail desktop plugin),
+and the UI is a native app panel (Mail, in the plugin's page and the conversation drawer).
 
-It is a plain web page (no framework, no network of its own). All mail work goes to dsh-mail's
-own `/api/dsh-mail` route on your computer through the app's host-data channel, so mail
-credentials never reach the phone.
+Features: inbox, unread filter, search, read, reply, write, delete, mark unread, several accounts,
+presets for Gmail / QQ / 163 / Outlook / iCloud or a custom server, English / 中文.
 
-Features: Inbox/Sent, search, reading (plain text, or HTML in a script-less sandbox with remote
-images blocked), reply, compose with attachments, drafts, translate, delete, account switching,
-light/dark from the app theme, English/中文.
+## AI assistant access
+
+The plugin gives the DSH agent three tools: `mail_read` (list, open, search), `mail_draft`, `mail_send`. All are **off** until you
+turn them on under **Mail → AI access** (also a row on the plugin's page): read, search, write drafts, add attachments, and
+send (Off / Ask me first / Allow). With *Ask me first* the assistant's message waits in **Drafts** until you tap Send.
+Passwords are never given to the assistant. Drafts live in the plugin (`drafts.json`), not in the server's Drafts folder.
 
 ## Install
 
-The extension has to ship inside an installed plugin. Copy `mail/` into the dsh-mail plugin as
-`extensions/mail/` and add this to the plugin's `package.json`:
+In the app: 设置 → 扩展 → add a plugin from a GitHub link, an `npm pack` tarball (`dsh-mail-mobile-0.3.1.tgz`)
+or an npm name. Restart the engine if asked, then open **Mail** from the plugin page.
+QQ / 163 need an authorization code and Gmail an app password, not the login password.
 
-```json
-"dshMobileExtensions": "extensions",
-"dshMobileDataServices": [{ "service": "dsh-mail", "allow": ["/api/dsh-mail"] }]
-```
+## Notes
 
-and add `"extensions"` to its `files` array. Then restart DSH, pull down to refresh on the app's
-extensions page, install it, and approve `host.data`. The paired phone also needs **write**
-permission, because every mail action is a POST.
+- Accounts and passwords are stored in `<DSH_HOME>/dsh-mail-mobile/accounts.json` (app-private storage, mode 600).
+- Attachments: the compose screen has an **Attach file** button (system picker; needs a DSH-Android build with the `FilePicker` panel control, otherwise the button is hidden). Not yet supported: downloading
+  received attachments, HTML rendering (shown as text), new-mail notifications, other folders than INBOX.
+- Tests: `npm test` (panel logic with a fake mail layer). The IMAP/SMTP layer needs a real account to verify.
 
-Search and drafts need the dsh-mail `searchMessages` / `saveDraft` ops (see
-https://github.com/mysterycode-liwen/dsh-email/pull/1); without them the page filters locally and
-hides the Draft button.
-
-## Limits
-
-- Attachments sent from the phone: about 1.4 MB in total (requests are capped at 2 MiB).
-- Saving a received attachment to the phone: up to 8 MB.
-- Not yet tested on a real device.
-
-## License
-
-MIT, see [LICENSE](LICENSE).
+MIT

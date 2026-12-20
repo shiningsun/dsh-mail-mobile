@@ -1,0 +1,5 @@
+# dsh-mail-mobile bundle patch: installs the mail plugin row.
+- insert:
+    - id: dsh-mail-mobile
+      name: 'dsh-mail-mobile'
+      config: {}
